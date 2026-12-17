@@ -2,8 +2,10 @@
 process.env.AUTH_SECRET = 'test-auth-secret-0123456789abcdef';
 process.env.SECRETS_KEY = 'test-secrets-key-0123456789abcdef';
 process.env.INVITE_CODE = 'let-me-in';
-delete process.env.DATABASE_URL;
-delete process.env.PGLITE_DIR; // in-memory
+// Default: an in-memory Postgres. TEST_DATABASE_URL runs the same tests through the standard `pg` driver.
+if (process.env.TEST_DATABASE_URL) process.env.DATABASE_URL = process.env.TEST_DATABASE_URL;
+else delete process.env.DATABASE_URL;
+delete process.env.PGLITE_DIR;
 
 const { createServer } = await import('../scripts/dev-server.mjs');
 const { getDb, closeDb } = await import('../lib/db.js');
