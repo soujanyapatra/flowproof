@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="flowproof-app" content="1">
+  <meta name="color-scheme" content="light dark">
+  <title>FlowProof</title>
+  <link rel="icon" href="/icon48.png">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div id="auth" hidden></div>
+  <div class="app" id="app" hidden>
+    <aside class="side">
+      <a class="brand" href="#/tests"><img src="/icon48.png" alt="" width="30" height="30"><span>FlowProof</span></a>
+      <button class="proj" id="projBtn" aria-haspopup="true"></button>
+      <nav id="nav"></nav>
+      <div class="side-foot"><div id="extState" class="extstate"></div><button class="acct" id="acctBtn"></button></div>
+    </aside>
+    <div class="main">
+      <div id="banner" hidden></div>
+      <div id="page"></div>
+    </div>
+  </div>
+  <div id="modal" hidden></div>
+  <div id="menu" hidden></div>
+  <div id="toast"></div>
+  <input type="file" id="importFile" accept="application/json" hidden>
+  <script src="/app.js"></script>
+</body>
+</html>
