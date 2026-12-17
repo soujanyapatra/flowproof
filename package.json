@@ -5,8 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "node scripts/dev-server.mjs",
-    "test": "node tests/api.test.mjs",
-    "test:pg": "node tests/pg-driver.test.mjs"
+    "test": "node tests/db-url.test.mjs && node tests/api.test.mjs",
+    "test:pg": "node tests/pg-driver.test.mjs",
+    "test:all": "npm test && npm run test:pg && node tests/web-flow.mjs"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.2.2",
